@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "mintlify": {
+      "source": "mintlify.com",
+      "sourceType": "well-known",
+      "computedHash": "d04182c660a8c010a76a77e2b03f7d438a91b9693eec871f1f903dbb080a338d"
+    }
+  }
+}
