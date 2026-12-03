@@ -14,8 +14,9 @@ export const GuideSearch = () => {
       href: "/guides/educators",
       keywords: "teacher educator course classroom analytics",
       audience: "educator",
-      image: "/images/teacher-overview-poster.jpg",
-      imageClass: "help-guide-card__image--cover",
+      overview: true,
+      image: "/images/home-educators.png",
+      imageClass: "help-guide-card__image--role",
     },
     {
       title: "Parent overview",
@@ -23,17 +24,55 @@ export const GuideSearch = () => {
       href: "/guides/parents",
       keywords: "parent guardian child progress students",
       audience: "parent",
+      overview: true,
       image: "/images/home-parents.png",
       imageClass: "help-guide-card__image--role",
     },
     {
-      title: "Student overview",
-      description: "Explore courses, classrooms, games, skills, and XP.",
+      title: "Student introduction",
+      description: "Find account setup, your homepage, courses, and games.",
       href: "/guides/students",
       keywords: "student learner practice leaderboard",
       audience: "student",
+      overview: true,
       image: "/images/home-students.png",
       imageClass: "help-guide-card__image--role",
+    },
+    {
+      title: "Student onboarding",
+      description: "Watch the student setup and first learning activities.",
+      href: "/guides/student-onboarding",
+      keywords: "student onboarding setup password first activities",
+      audience: "student",
+      image: "/images/home-getting-started.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Teacher onboarding",
+      description: "Get oriented to your teaching dashboard, courses, and classrooms.",
+      href: "/guides/teacher-onboarding",
+      keywords: "teacher educator onboarding setup dashboard courses classroom",
+      audience: "educator",
+      image: "/images/home-educators.png",
+      imageClass: "help-guide-card__image--role",
+    },
+    {
+      title: "Create a course",
+      description: "Plan a course, choose its grade and curriculum, and add resources.",
+      href: "/guides/tutorials/create-a-course",
+      keywords: "teacher educator create course curriculum grade resources",
+      audience: "educator",
+      image: "/images/teacher-course-builder-prompt-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Parent onboarding",
+      description: "Get started with your parent account and find your child's learning.",
+      href: "/guides/parent-onboarding",
+      keywords: "parent onboarding guardian account child home activity",
+      audience: "parent",
+      image: "/images/parent-home-empty-state.png",
+      imageClass: "help-guide-card__image--cover",
     },
     {
       title: "Getting started",
@@ -49,8 +88,9 @@ export const GuideSearch = () => {
       description: "Use a classroom code to join your class.",
       href: "/guides/tutorials/joining-a-classroom",
       keywords: "student class code teacher",
-      audience: "all",
-      relatedRoles: ["student", "educator", "parent"],
+      audience: "student",
+      image: "/images/teacher-classroom-roster.png",
+      imageClass: "help-guide-card__image--cover",
     },
     {
       title: "How XP works",
@@ -58,32 +98,445 @@ export const GuideSearch = () => {
       href: "/guides/tutorials/how-xp-works",
       keywords: "points experience games rewards",
       audience: "student",
+      image: "/images/student-home.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Admin overview",
+      description: "Get oriented to school user management, educator invitations, and shared resources.",
+      href: "/guides/admins",
+      keywords: "admin administrator school users invitations resources",
+      audience: "admin",
+      overview: true,
+      image: "/images/admin-home-quick-actions.png",
+      imageClass: "help-guide-card__image--role",
+    },
+    {
+      title: "Explore your teacher dashboard",
+      description: "Find your classrooms, courses, and teaching tools.",
+      href: "/guides/teachers/homepage",
+      keywords: "teacher educator home dashboard classrooms courses tools",
+      audience: "educator",
+      image: "/images/teacher-home-dashboard-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Edit a course",
+      description: "Update course details, activities, and learning content.",
+      href: "/guides/teachers/edit-course",
+      keywords: "teacher educator edit update course activities content",
+      audience: "educator",
+      image: "/images/teacher-course-editor-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Delete a course",
+      description: "Permanently remove a course and understand what happens to its content.",
+      href: "/guides/teachers/delete-course",
+      keywords: "teacher educator delete remove course content",
+      audience: "educator",
+      image: "/images/teacher-course-delete-confirm-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Activities",
+      description: "Learn about the activity types you can add to a course.",
+      href: "/guides/teachers/course-components",
+      keywords: "teacher educator activities lesson quiz video presentation course",
+      audience: "educator",
+      image: "/images/teacher-course-add-activity-new-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Assign a course to your class",
+      description: "Review a course, add it to a classroom, and tell students where to find it.",
+      href: "/guides/teachers/assign-courses",
+      keywords: "teacher educator assign course classroom students",
+      audience: "educator",
+      image: "/images/teacher-classroom-add-courses-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Set up a classroom",
+      description: "Create a classroom, help learners join, and add a course.",
+      href: "/guides/teachers/classrooms",
+      keywords: "teacher educator create classroom join course",
+      audience: "educator",
+      image: "/images/teacher-classroom-list.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Add students to a classroom",
+      description: "Add learners to a classroom roster or share the classroom join code.",
+      href: "/guides/teachers/add-students",
+      keywords: "teacher educator add students roster classroom code",
+      audience: "educator",
+      image: "/images/teacher-classroom-roster.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Review student progress",
+      description: "Use Analytics to check who has started and decide where to follow up.",
+      href: "/guides/teachers/student-progress",
+      keywords: "teacher educator analytics student progress activity",
+      audience: "educator",
+      image: "/images/teacher-classroom-detail.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Teacher user preferences",
+      description: "Update your educator profile, teaching preferences, and display options.",
+      href: "/guides/teachers/settings",
+      keywords: "teacher educator settings preferences profile",
+      audience: "educator",
+      image: "/images/teacher-settings-preferences.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Report a teacher dashboard problem",
+      description: "Report a technical issue from your teacher dashboard.",
+      href: "/guides/teachers/settings/submit-problem",
+      keywords: "teacher educator settings report problem technical support",
+      audience: "educator",
+      image: "/images/teacher-feedback-form.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Teacher accessibility settings",
+      description: "Adjust motion, sound, and theme options in your teacher account.",
+      href: "/guides/teachers/settings/accessibility-settings",
+      keywords: "teacher educator accessibility motion sound theme",
+      audience: "educator",
+      image: "/images/teacher-accessibility-settings.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Explore your parent dashboard",
+      description: "Find recent learning activity and check pending classroom setup.",
+      href: "/guides/parents/homepage",
+      keywords: "parent guardian dashboard home activity classroom",
+      audience: "parent",
+      image: "/images/parent-home-empty-state.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Follow your child's progress",
+      description: "Find a connected student and review their available learning information.",
+      href: "/guides/parents/student-progress",
+      keywords: "parent guardian child progress activity student",
+      audience: "parent",
+      image: "/images/parent-student-profile-tabs.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "View your child's portfolio",
+      description: "Open work your child has chosen to share and react to it.",
+      href: "/guides/parents/view-child-portfolio",
+      keywords: "parent guardian child portfolio work shared",
+      audience: "parent",
+      image: "/images/parent-portfolio-empty-state.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Find courses for your child",
+      description: "Search, filter, and preview courses from your parent account.",
+      href: "/guides/parents/browse-courses",
+      keywords: "parent guardian browse find search preview courses child",
+      audience: "parent",
+      image: "/images/parent-course-library.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Assign a course to your child",
+      description: "Choose one or more children to enroll in a course from the parent Courses page.",
+      href: "/guides/parents/assign-course",
+      keywords: "parent guardian assign course child enroll",
+      audience: "parent",
+      image: "/images/parent-course-library.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Find school resources",
+      description: "Search, preview, and download learning materials shared with your family.",
+      href: "/guides/parents/school-resources",
+      keywords: "parent guardian school resources materials learning",
+      audience: "parent",
+      image: "/images/home-parents.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Parent user preferences",
+      description: "Update your own profile, language, and display preferences.",
+      href: "/guides/parents/settings",
+      keywords: "parent guardian settings preferences language profile",
+      audience: "parent",
+      image: "/images/parent-settings-preferences.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Report a parent dashboard problem",
+      description: "Report a technical issue from your parent dashboard.",
+      href: "/guides/parents/settings/submit-problem",
+      keywords: "parent guardian settings report problem technical support",
+      audience: "parent",
+    },
+    {
+      title: "Parent accessibility settings",
+      description: "Adjust motion, sound, and theme options in your parent account.",
+      href: "/guides/parents/settings/accessibility-settings",
+      keywords: "parent guardian accessibility motion sound theme",
+      audience: "parent",
+      image: "/images/parent-settings-preferences.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Set up with a classroom code",
+      description: "Learn how to finish student account setup when your school provides a classroom code.",
+      href: "/guides/students/account-creation/classroom-code",
+      keywords: "student account setup classroom code school",
+      audience: "student",
+      image: "/images/student-class-code.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Explore your student dashboard",
+      description: "Find courses, activities, and learning progress on your student dashboard.",
+      href: "/guides/students/homepage/explore-dashboard",
+      keywords: "student learner dashboard homepage courses activities progress",
+      audience: "student",
+      image: "/images/student-home-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Start your first course",
+      description: "Learn how to choose a course and begin your first activity.",
+      href: "/guides/students/courses/start-first-course",
+      keywords: "student course choose start first activity",
+      audience: "student",
+      image: "/images/student-course-outline-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Explore courses",
+      description: "Browse available courses and open one to work through its activities.",
+      href: "/guides/students/courses/explore-courses",
+      keywords: "student browse available courses activities",
+      audience: "student",
+      image: "/images/student-explore-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Complete a video",
+      description: "Learn how to watch and complete a video activity in a course.",
+      href: "/guides/students/courses/complete-video",
+      keywords: "student video course activity complete",
+      audience: "student",
+      image: "/images/student-video-outline-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Rate an activity",
+      description: "Learn how to share feedback after completing a learning activity.",
+      href: "/guides/students/courses/rate-activity",
+      keywords: "student activity feedback rating complete",
+      audience: "student",
+      image: "/images/student-activity-rating-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Start a classroom course",
+      description: "Learn how to open a course shared with your classroom.",
+      href: "/guides/students/classrooms/start-classroom-course",
+      keywords: "student classroom course open start",
+      audience: "student",
+      image: "/images/student-classroom-courses-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Play games",
+      description: "Find student games and use them for extra practice.",
+      href: "/guides/students/games/play-games",
+      keywords: "student games practice",
+      audience: "student",
+      image: "/images/student-games-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Join leaderboards",
+      description: "Learn where to find student leaderboards when they are available.",
+      href: "/guides/students/games/join-leaderboards",
+      keywords: "student games leaderboard",
+      audience: "student",
+      image: "/images/student-leaderboard-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Select your avatar",
+      description: "Learn how to choose or update your student avatar.",
+      href: "/guides/students/profile/select-avatar",
+      keywords: "student profile avatar",
+      audience: "student",
+      image: "/images/student-avatar-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Showcase your work",
+      description: "Save completed activities to your portfolio and find them on your profile.",
+      href: "/guides/students/profile/showcase-work",
+      keywords: "student portfolio showcase work profile activities",
+      audience: "student",
+      image: "/images/student-profile-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Student user preferences",
+      description: "Learn where to find your student account preferences.",
+      href: "/guides/students/settings/user-preferences",
+      keywords: "student settings account preferences",
+      audience: "student",
+      image: "/images/student-settings-preferences.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Report a student app problem",
+      description: "Learn how to report a problem with Enya Learning.",
+      href: "/guides/students/settings/submit-problem",
+      keywords: "student settings report problem support",
+      audience: "student",
+      image: "/images/student-feedback-current.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Student accessibility settings",
+      description: "Learn where to find accessibility options for your student account.",
+      href: "/guides/students/settings/accessibility-settings",
+      keywords: "student settings accessibility options",
+      audience: "student",
+      image: "/images/student-settings-preferences.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Set up your admin account",
+      description: "Accept a school admin invitation and sign in.",
+      href: "/guides/admins/account-creation",
+      keywords: "admin account setup school invitation sign in",
+      audience: "admin",
+    },
+    {
+      title: "Explore your admin dashboard",
+      description: "Find user totals and school management shortcuts on Home.",
+      href: "/guides/admins/homepage",
+      keywords: "admin dashboard home user totals school",
+      audience: "admin",
+      image: "/images/admin-home-quick-actions.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Invite a teacher",
+      description: "Send an educator invitation and check whether it has been accepted.",
+      href: "/guides/admins/invite-teachers",
+      keywords: "admin invite teacher educator invitation accepted",
+      audience: "admin",
+      image: "/images/admin-invitation-form.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Find educators and students",
+      description: "Use the school directories and invitation list to check account setup.",
+      href: "/guides/admins/find-school-users",
+      keywords: "admin find search educators teachers students users directories",
+      audience: "admin",
+      image: "/images/admin-student-directory-filters.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Find school resources and curriculum materials",
+      description: "Know when to use Resources and when to use the Knowledge Base.",
+      href: "/guides/admins/school-resources",
+      keywords: "admin resources curriculum knowledge base school materials",
+      audience: "admin",
+      image: "/images/admin-knowledge-base.jpg",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Upload a shared resource",
+      description: "Add a file or link to the school Resources library and choose who can see it.",
+      href: "/guides/admins/upload-resources",
+      keywords: "admin upload share resource file link school",
+      audience: "admin",
+      image: "/images/admin-resource-upload.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Admin user preferences",
+      description: "Update your own profile and display preferences without changing school settings.",
+      href: "/guides/admins/settings",
+      keywords: "admin settings user profile preferences display",
+      audience: "admin",
+      image: "/images/admin-settings-preferences.png",
+      imageClass: "help-guide-card__image--cover",
+    },
+    {
+      title: "Report an admin dashboard problem",
+      description: "Report a technical issue from your school admin dashboard.",
+      href: "/guides/admins/settings/submit-problem",
+      keywords: "admin settings report problem technical support",
+      audience: "admin",
+    },
+    {
+      title: "Admin accessibility settings",
+      description: "Adjust motion, sound, and theme options in your admin account.",
+      href: "/guides/admins/settings/accessibility-settings",
+      keywords: "admin accessibility motion sound theme settings",
+      audience: "admin",
+      image: "/images/admin-settings-preferences.png",
+      imageClass: "help-guide-card__image--cover",
     },
   ];
+  const roleTabs = [
+    { role: "general", label: "General" },
+    { role: "student", label: "Students" },
+    { role: "educator", label: "Educators" },
+    { role: "parent", label: "Parents" },
+    { role: "admin", label: "Admins" },
+  ];
   const pageSize = 4;
+  const [activeRole, setActiveRole] = useState("general");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const searchTerm = query.trim().toLowerCase();
-  const matches = guides.filter((guide) =>
-    `${guide.title} ${guide.description} ${guide.keywords}`.toLowerCase().includes(searchTerm),
+  useEffect(() => {
+    if (role) {
+      setActiveRole(role);
+      setPage(0);
+    }
+  }, [role]);
+  const roleGuides = guides.filter((guide) =>
+    activeRole === "general"
+      ? guide.audience === "all" || guide.overview === true
+      : guide.audience === activeRole || guide.relatedRoles?.includes(activeRole),
   );
-  const priority = (guide) => {
-    if (!role) return 0;
-    if (guide.audience === role) return 0;
-    if (guide.relatedRoles?.includes(role)) return 1;
-    if (guide.audience === "all") return 2;
-    return 3;
-  };
-  const orderedMatches = role
-    ? [...matches].sort((first, second) => priority(first) - priority(second))
-    : matches;
+  const orderedMatches = roleGuides
+    .filter((guide) =>
+      `${guide.title} ${guide.description} ${guide.keywords}`
+        .toLowerCase()
+        .includes(searchTerm),
+    )
+    .sort((first, second) => {
+      const priority = (guide) =>
+        guide.audience === activeRole
+          ? 0
+          : guide.relatedRoles?.includes(activeRole)
+            ? 1
+            : 2;
+      return priority(first) - priority(second);
+    });
   const pageCount = Math.max(1, Math.ceil(orderedMatches.length / pageSize));
   const currentPage = Math.min(page, pageCount - 1);
   const visibleGuides = orderedMatches.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
   const firstResult = orderedMatches.length === 0 ? 0 : currentPage * pageSize + 1;
   const lastResult = Math.min((currentPage + 1) * pageSize, orderedMatches.length);
-  const roleLabel =
-    role === "educator" ? "Educator" : role === "parent" ? "Parent" : "Student";
+  const roleLabel = roleTabs.find((tab) => tab.role === activeRole)?.label ?? "General";
 
   return (
     <div className="help-guide-directory">
@@ -103,13 +556,66 @@ export const GuideSearch = () => {
           placeholder="Search by role or topic, such as classroom or XP"
         />
         <p className="help-guide-search__status" aria-live="polite">
-          {`${role ? `${roleLabel} guides first. ` : ""}Showing ${firstResult}-${lastResult} of ${orderedMatches.length} ${
+          {`Showing ${firstResult}-${lastResult} of ${orderedMatches.length} ${roleLabel.toLowerCase()} ${
             searchTerm ? "matching guides" : "guides"
           }`}
         </p>
       </div>
-      {visibleGuides.length > 0 ? (
-        <>
+      <div
+        className="help-faq-tabs"
+        role="tablist"
+        aria-label="Guides by role"
+        onKeyDown={(event) => {
+          const currentIndex = roleTabs.findIndex((tab) => tab.role === activeRole);
+          let nextIndex = currentIndex;
+
+          if (event.key === "ArrowRight") {
+            nextIndex = (currentIndex + 1) % roleTabs.length;
+          } else if (event.key === "ArrowLeft") {
+            nextIndex = (currentIndex - 1 + roleTabs.length) % roleTabs.length;
+          } else if (event.key === "Home") {
+            nextIndex = 0;
+          } else if (event.key === "End") {
+            nextIndex = roleTabs.length - 1;
+          }
+
+          if (nextIndex !== currentIndex) {
+            event.preventDefault();
+            const nextRole = roleTabs[nextIndex].role;
+            setActiveRole(nextRole);
+            setPage(0);
+            document.getElementById(`guide-tab-${nextRole}`)?.focus();
+          }
+        }}
+      >
+        {roleTabs.map((tab) => (
+          <button
+            aria-controls={`guide-panel-${tab.role}`}
+            aria-selected={activeRole === tab.role}
+            className="help-faq-tabs__tab"
+            id={`guide-tab-${tab.role}`}
+            key={tab.role}
+            onClick={() => {
+              setActiveRole(tab.role);
+              setPage(0);
+            }}
+            role="tab"
+            tabIndex={activeRole === tab.role ? 0 : -1}
+            type="button"
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+      <section
+        aria-labelledby={`guide-tab-${activeRole}`}
+        className="help-faq-tabs__panel"
+        id={`guide-panel-${activeRole}`}
+        role="tabpanel"
+        tabIndex={0}
+      >
+        {visibleGuides.length > 0 ? (
+          <>
           <div className="help-guide-grid">
             {visibleGuides.map((guide) => (
               <a className="help-guide-card" key={guide.href} href={guide.href}>
@@ -152,14 +658,17 @@ export const GuideSearch = () => {
               </button>
             </nav>
           )}
-        </>
-      ) : (
-        <p className="help-guide-search__empty">No matching guides. Try another role or topic.</p>
-      )}
+          </>
+        ) : (
+          <p className="help-guide-search__empty">
+            No matching {roleLabel.toLowerCase()} guides. Try another topic.
+          </p>
+        )}
+      </section>
     </div>
   );
 };
 
-Browse all guides below, or use the search to find a role or topic.
+Choose a role tab to filter guides, or search by topic.
 
 <GuideSearch />

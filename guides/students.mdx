@@ -1,57 +1,59 @@
 ---
-title: "Student overview"
-description: "Find the main learning areas available to students in Enya Learning."
+title: "Welcome, students!"
+sidebarTitle: "Introduction"
+description: "Get to know Enya Learning and find your way around the student dashboard."
 ---
 
-Your student dashboard brings together courses, classrooms, games, and learning progress. The options available to you can depend on your school and account settings.
+Welcome to Enya Learning! This is your space to try new things, practise what you're learning, and see how far you've come. You can pick up where you left off in a course, find work your teacher assigned, or try a learning game. If you're new, start by setting up your account.
 
-<Frame caption="Student dashboard walkthrough">
+Take a quick tour of Home, courses, games, and your learning progress. When you’re ready, [set up your student account](/guides/student-onboarding) or explore the [student guides](/guides/students/homepage/explore-dashboard).
+
+<Frame caption="A quick walkthrough of the student dashboard and learning activities.">
   <video
     controls
     playsInline
     preload="metadata"
-    poster="/images/student-home.png"
+    poster="/images/student-home-guide.png"
     src="/videos/student-dashboard.mp4"
-    className="w-full aspect-video rounded-xl"
+    className="role-overview-video w-full aspect-video rounded-xl"
     aria-label="Student dashboard walkthrough"
   >
-    Your browser does not support HTML video. <a href="/videos/student-dashboard.mp4">Download the walkthrough video</a>.
+    Your browser does not support HTML video.{" "}
+    <a href="/videos/student-dashboard.mp4">Download the walkthrough video</a>.
   </video>
 </Frame>
 
-## Start at Home
+<CardGroup cols={2}>
+  <Card title="Set up your account" icon="user-round-plus" href="/guides/student-onboarding">
+    Create your student account and finish onboarding.
+  </Card>
+  <Card title="Explore your dashboard" icon="house" href="/guides/students/homepage/explore-dashboard">
+    Find your courses and learning activities from Home.
+  </Card>
+  <Card title="Explore courses" icon="book-open" href="/guides/students/courses/explore-courses">
+    Browse available courses and choose what to learn next.
+  </Card>
+  <Card title="Play games" icon="gamepad-2" href="/guides/students/games/play-games">
+    Find learning games and learn how to start playing.
+  </Card>
+</CardGroup>
 
-Open **Home** for your current courses, course recommendations, and quick learning stats.
+## FAQ
 
-<Frame caption="Student Home shows courses, activity, and learning progress.">
-  <img src="/images/student-home.png" alt="Student Home showing current courses, today's game, and skill progress." />
-</Frame>
+<AccordionGroup>
+<Accordion title="Which page should I use for work my teacher assigned?">
+  Open **Classrooms** and choose your class. [Explore](/guides/students/courses/explore-courses) is for browsing courses on your own.
+</Accordion>
 
-## Explore courses
+<Accordion title="Where do I pick up work I already started?">
+  Check [Home](/guides/students/homepage/explore-dashboard) for your current work. If it’s a class assignment, you can reopen it from that classroom.
+</Accordion>
 
-Choose **Explore** to browse available courses. Search the course library, filter by grade, and open a course to work through its activities.
+<Accordion title="Where should I start if my teacher gave me a class code?">
+  If you’re not signed in, start with [Set up with a classroom code](/guides/students/account-creation/classroom-code). If you’re already signed in, use [Join a classroom](/guides/tutorials/joining-a-classroom).
+</Accordion>
+</AccordionGroup>
 
-<Frame caption="An open course shows its units and activities.">
-  <img src="/images/student-course-content.png" alt="An Enya course page showing units, lessons, and completion progress." />
-</Frame>
-
-## Find or join a classroom
-
-Open **Classrooms** to view your classes. To join a new classroom, select **Join a Classroom** and enter the code from your teacher. See the [joining a classroom tutorial](/guides/tutorials/joining-a-classroom) for the steps.
-
-## Practice and track progress
-
-- **Games** — open the games available to your account for extra practice.
-- **Skills** — review your skill progress. Completing activities can add to this view.
-- **Leaderboard** — see the leaderboard when it is enabled for your account.
-- **XP** — check the XP summary on your student dashboard. Read [how XP works](/guides/tutorials/how-xp-works) for activity and game rules.
-
-<Frame caption="My Progress summarizes learning across domains.">
-  <img src="/images/student-progress.png" alt="Student My Progress page showing learning progress across two domains." />
-</Frame>
-
-## Open your guides
-
-Choose **Guides** in the student navigation to find role overviews and tutorials.
-
-[Back to the guide home](/guides)
+<p className="text-sm text-muted-foreground">
+  Looking for a different dashboard? <a href="/guides/parents">Parents</a> can follow their child’s learning, <a href="/guides/educators">teachers</a> can build courses and manage classrooms, and <a href="/guides/admins">school admins</a> can manage users and invite teachers.
+</p>

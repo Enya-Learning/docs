@@ -13,11 +13,14 @@
   "logo": {
     "light": "/enya_icon.svg",
     "dark": "/enya_icon_dark.svg",
-    "href": "https://www.enyalearning.com/"
+    "href": "https://app.enyalearning.com/student/home"
   },
   "favicon": "/enya_icon.svg",
   "appearance": {
     "default": "light"
+  },
+  "search": {
+    "prompt": "Search guides and FAQs..."
   },
   "icons": {
     "library": "lucide"
@@ -25,56 +28,160 @@
   "navigation": {
     "groups": [
       {
-        "group": "Help center",
-        "pages": ["index"]
+        "group": "Getting Started",
+        "icon": "house",
+        "pages": ["guides/getting-started"]
       },
       {
-        "group": "Guides",
+        "group": "Students",
+        "icon": "graduation-cap",
         "pages": [
+          "guides/students",
           {
-            "group": "Overview",
-            "root": "guides/index",
+            "group": "Account Creation",
+            "expanded": true,
             "pages": [
-              "guides/educators",
-              "guides/parents",
-              "guides/students",
-              "guides/getting-started",
+              "guides/student-onboarding",
+              "guides/students/account-creation/classroom-code"
+            ]
+          },
+          {
+            "group": "Homepage",
+            "expanded": true,
+            "pages": ["guides/students/homepage/explore-dashboard"]
+          },
+          {
+            "group": "Courses",
+            "expanded": true,
+            "pages": [
+              "guides/students/courses/start-first-course",
+              "guides/students/courses/complete-video",
+              "guides/students/courses/rate-activity",
+              "guides/students/courses/explore-courses"
+            ]
+          },
+          {
+            "group": "Classrooms",
+            "expanded": true,
+            "pages": [
               "guides/tutorials/joining-a-classroom",
+              "guides/students/classrooms/start-classroom-course"
+            ]
+          },
+          {
+            "group": "Games",
+            "expanded": true,
+            "pages": [
+              "guides/students/games/play-games",
+              "guides/students/games/join-leaderboards",
               "guides/tutorials/how-xp-works"
             ]
-          }
-        ]
-      },
-      {
-        "group": "FAQs",
-        "pages": [
+          },
           {
-            "group": "Overview",
-            "root": "faqs/index",
+            "group": "Profile",
+            "expanded": true,
             "pages": [
-              "faqs/what-is-enya-learning",
-              "faqs/who-is-this-help-center-for",
-              "faqs/how-do-i-get-started",
-              "faqs/reset-password",
-              "faqs/join-a-classroom",
-              "faqs/where-to-find-guides",
-              "faqs/how-does-xp-work"
+              "guides/students/profile/select-avatar",
+              "guides/students/profile/showcase-work"
+            ]
+          },
+          {
+            "group": "Settings",
+            "expanded": true,
+            "pages": [
+              "guides/students/settings/user-preferences",
+              "guides/students/settings/submit-problem",
+              "guides/students/settings/accessibility-settings"
             ]
           }
         ]
       },
       {
-        "group": "Documentation",
-        "pages": ["documentation/index"]
+        "group": "Teachers",
+        "icon": "book-open-check",
+        "pages": [
+          "guides/educators",
+          { "group": "Account Creation", "expanded": true, "pages": ["guides/teacher-onboarding"] },
+          { "group": "Homepage", "expanded": true, "pages": ["guides/teachers/homepage"] },
+          {
+            "group": "Courses",
+            "expanded": true,
+            "pages": [
+              "guides/tutorials/create-a-course",
+              "guides/teachers/edit-course",
+              "guides/teachers/delete-course",
+              "guides/teachers/course-components",
+              "guides/teachers/assign-courses"
+            ]
+          },
+          { "group": "Classrooms", "expanded": true, "pages": ["guides/teachers/classrooms", "guides/teachers/add-students"] },
+          { "group": "Analytics", "expanded": true, "pages": ["guides/teachers/student-progress"] },
+          {
+            "group": "Settings",
+            "expanded": true,
+            "pages": [
+              "guides/teachers/settings",
+              "guides/teachers/settings/submit-problem",
+              "guides/teachers/settings/accessibility-settings"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Parents",
+        "icon": "users",
+        "pages": [
+          "guides/parents",
+          { "group": "Account Creation", "expanded": true, "pages": ["guides/parent-onboarding"] },
+          { "group": "Homepage", "expanded": true, "pages": ["guides/parents/homepage"] },
+          {
+            "group": "Your Child",
+            "expanded": true,
+            "pages": ["guides/parents/student-progress", "guides/parents/view-child-portfolio"]
+          },
+          {
+            "group": "Courses",
+            "expanded": true,
+            "pages": ["guides/parents/browse-courses", "guides/parents/assign-course"]
+          },
+          { "group": "Resources", "expanded": true, "pages": ["guides/parents/school-resources"] },
+          {
+            "group": "Settings",
+            "expanded": true,
+            "pages": [
+              "guides/parents/settings",
+              "guides/parents/settings/submit-problem",
+              "guides/parents/settings/accessibility-settings"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Admins",
+        "icon": "shield",
+        "pages": [
+          "guides/admins",
+          { "group": "Account Creation", "expanded": true, "pages": ["guides/admins/account-creation"] },
+          { "group": "Homepage", "expanded": true, "pages": ["guides/admins/homepage"] },
+          { "group": "User Management", "expanded": true, "pages": ["guides/admins/invite-teachers", "guides/admins/find-school-users"] },
+          { "group": "Resources", "expanded": true, "pages": ["guides/admins/school-resources", "guides/admins/upload-resources"] },
+          {
+            "group": "Settings",
+            "expanded": true,
+            "pages": [
+              "guides/admins/settings",
+              "guides/admins/settings/submit-problem",
+              "guides/admins/settings/accessibility-settings"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Support",
+        "icon": "life-buoy",
+        "pages": ["index", "support/contact", "support/report-problem"]
       }
     ]
   },
-  "navbar": {
-    "links": [
-      {
-        "label": "Enya Learning",
-        "href": "https://www.enyalearning.com/"
-      }
-    ]
-  }
+  "navbar": {}
 }

@@ -1,28 +1,19 @@
 ---
 title: "How can we help?"
+sidebarTitle: "Help"
 description: "Find a guide for your role or browse answers to common questions about Enya Learning."
 ---
 
-import { RoleAwareFaqLink, RoleAwareGuides } from "/snippets/help-role.tsx";
+import {
+  RoleAwareFaqs,
+  RoleAwareGuides,
+  RoleAwareHelpSearch,
+} from "/snippets/help-role.tsx";
 
-Start with a role guide below, [search all guides](/guides), or browse common questions below.
-
-## Guides
+<RoleAwareHelpSearch />
 
 <RoleAwareGuides />
 
-## FAQs
+## Common questions
 
-<RoleAwareFaqLink />
-
-<AccordionGroup>
-  <Accordion title="What is Enya Learning?">
-    Enya Learning is a learning platform focused on literacy for students, educators, and parents. It brings courses and role-specific learning tools together in one place.
-  </Accordion>
-  <Accordion title="Who is this help center for?">
-    This help center is for students, educators, and parents using Enya Learning. Choose the guide that best matches your role.
-  </Accordion>
-  <Accordion title="How do I get started?">
-    If you already have an account, sign in through your Enya Learning sign-in page. If you are new, start the sign-up flow and select your role. See the [Getting started guide](/guides/getting-started) for an overview.
-  </Accordion>
-</AccordionGroup>
+<RoleAwareFaqs />

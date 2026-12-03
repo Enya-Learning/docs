@@ -1,14 +1,16 @@
 ---
 title: "FAQs"
-description: "Find answers for educators, students, and parents."
+description: "Find answers for students, teachers, parents, and school admins."
 ---
 
 import { useHelpRole } from "/snippets/help-role.tsx";
+import guideFaqEntries from "/snippets/guide-faq-entries.tsx";
 
-Browse common questions by role, or search for a topic.
+Browse questions from the role guides, or search by topic.
 
 export const FaqDirectory = () => {
   const role = useHelpRole();
+  const [activeRole, setActiveRole] = useState("general");
   const commonQuestions = [
     {
       question: "What is Enya Learning?",
@@ -42,69 +44,444 @@ export const FaqDirectory = () => {
       linkText: "Where to find help",
       keywords: "help tutorial navigation",
     },
+    {
+      question: "How can I contact Enya Support?",
+      answer:
+        "Email support@enyalearning.ca or use the Contact Support page. Briefly explain what you were trying to do and what happened.",
+      href: "/support/contact",
+      linkText: "Contact Enya Support",
+      keywords: "contact support email help",
+    },
+    {
+      question: "What details should I include when contacting support?",
+      answer:
+        "Describe what you were trying to do and what happened. Include the page or steps if they help explain the problem.",
+      href: "/support/contact",
+      linkText: "Contact Enya Support",
+      keywords: "support request details steps issue",
+    },
+    {
+      question: "What should I never share in a support request?",
+      answer:
+        "Do not include passwords, verification codes, or sensitive student information.",
+      href: "/support/contact",
+      linkText: "Contact Enya Support",
+      keywords: "support privacy password verification code student information",
+    },
+    {
+      question: "Can I report a problem from inside Enya?",
+      answer:
+        "If you can sign in and Feedback is available in your dashboard, you can report a platform problem there. You can also email Enya Support.",
+      href: "/support/contact",
+      linkText: "See support options",
+      keywords: "feedback report problem platform",
+    },
   ];
 
   const sections = [
     {
-      title: "Educators",
+      title: "Teachers",
       role: "educator",
       questions: [
-        ...commonQuestions,
         {
-          question: "How do I create a course?",
+          question: "I created a course. Will my students see it automatically?",
           answer:
-            "Start with a course prompt or pre-made example, choose the grade and curriculum, answer the follow-up questions, and then start generation.",
-          href: "/guides/educators#create-a-course",
+            "No. Open the classroom and assign the course before asking students to start.",
+          href: "/guides/teachers/assign-courses",
+          linkText: "See course assignment details",
+          keywords: "course classroom add assign",
+        },
+        {
+          question: "Where should I check whether a student joined my class?",
+          answer:
+            "Open the classroom and check Roster. Students who have not finished joining may appear under Pending.",
+          href: "/guides/teachers/classrooms",
+          linkText: "Check classroom setup",
+          keywords: "student roster pending join",
+        },
+        {
+          question: "Where can I see who has started their work?",
+          answer:
+            "Open Analytics in the sidebar, or choose Analytics inside a classroom to focus on that class.",
+          href: "/guides/teachers/student-progress",
+          linkText: "Review student progress",
+          keywords: "analytics started activity progress",
+        },
+        {
+          question: "What if I didn’t receive my invitation?",
+          answer:
+            "Check your spam folder and ask your school admin to confirm the email address they used.",
+          href: "/guides/teacher-onboarding",
+          linkText: "Review teacher account setup",
+          keywords: "invitation email signup",
+        },
+        {
+          question: "I already accepted the invite. Do I use the link to sign in again?",
+          answer:
+            "No. Use normal Enya sign-in with the account you set up. If you forgot your password, reset it rather than creating another account.",
+          href: "/guides/teacher-onboarding",
+          linkText: "Review teacher account setup",
+          keywords: "invitation login password reset",
+        },
+        {
+          question: "I can sign in but don’t recognize the dashboard. What should I check?",
+          answer:
+            "Make sure you signed in to your teacher account. If the school or role still looks wrong, confirm the invitation details with your school admin.",
+          href: "/guides/teacher-onboarding",
+          linkText: "Review teacher account setup",
+          keywords: "dashboard account role school",
+        },
+        {
+          question: "Can I sign up as an independent educator?",
+          answer:
+            "Yes, when educator public signup is enabled. Choose I’m not part of a school to join Enya Public. If the option isn’t available, ask your school admin about an invitation.",
+          href: "/guides/teacher-onboarding",
+          linkText: "See teacher account options",
+          keywords: "independent educator school public signup",
+        },
+        {
+          question: "Why don’t I see every tool in the sidebar?",
+          answer:
+            "The available tools depend on your account and school setup. If you’re missing a tool you need, check with your school admin.",
+          href: "/guides/teachers/homepage",
+          linkText: "Explore the teacher dashboard",
+          keywords: "sidebar dashboard tools access",
+        },
+        {
+          question: "Where do I start if I’m getting ready for my first class?",
+          answer:
+            "Set up the classroom, add students, and assign a course.",
+          href: "/guides/teachers/classrooms",
+          linkText: "Set up a classroom",
+          keywords: "first class students course",
+        },
+        {
+          question: "Where do I check whether my class started its work?",
+          answer:
+            "Open the class’s Analytics tab or use the main Analytics page to find a student.",
+          href: "/guides/teachers/student-progress",
+          linkText: "Review student progress",
+          keywords: "class analytics started work",
+        },
+        {
+          question: "Can I review the course before assigning it?",
+          answer:
+            "Yes. Open the draft and review its units and activities before sharing it with your classroom.",
+          href: "/guides/tutorials/create-a-course",
           linkText: "See the course creation steps",
-          keywords: "course builder generate grade curriculum",
+          keywords: "draft preview review activities",
+        },
+        {
+          question: "What should I put in my first prompt?",
+          answer:
+            "Give the builder a topic, the skill you want students to practise, and what you want them to be able to do. Use the grade and curriculum selectors to narrow the scope.",
+          href: "/guides/tutorials/create-a-course",
+          linkText: "See the course creation steps",
+          keywords: "prompt grade curriculum skill",
           image: {
             src: "/images/teacher-course-creation.png",
-            alt: "Educator course creation screen with a course prompt and curriculum selector.",
-            caption: "Start a course with a prompt and choose its curriculum.",
+            alt: "Course builder with a prompt field and grade and curriculum selectors.",
+            caption: "Start a course with a prompt and choose its grade and curriculum.",
           },
+        },
+        {
+          question: "What should I check before my class sees the course?",
+          answer:
+            "Review the activity instructions, examples, and quiz answers for accuracy and fit. Then assign the course to your class.",
+          href: "/guides/teachers/assign-courses",
+          linkText: "See course assignment details",
+          keywords: "review accuracy activities quiz",
+        },
+        {
+          question: "Do I need to build a course from scratch?",
+          answer:
+            "No. Browse available Enya courses and preview one that fits your class before adding it.",
+          href: "/guides/teachers/assign-courses",
+          linkText: "See course assignment details",
+          keywords: "browse existing course preview",
+        },
+        {
+          question: "Does creating a course make it appear for my students?",
+          answer:
+            "No. Creating and assigning are separate steps. Add the ready course to each classroom that should use it.",
+          href: "/guides/teachers/assign-courses",
+          linkText: "See course assignment details",
+          keywords: "create assign classroom course",
+        },
+        {
+          question: "What should I check if only one student can’t find the course?",
+          answer:
+            "Confirm the course appears in the class’s Courses tab and the student appears in its Roster. Ask them to sign in to the account that joined the class.",
+          href: "/guides/teachers/assign-courses",
+          linkText: "See course assignment details",
+          keywords: "student cannot find course roster",
+        },
+        {
+          question: "What if a student can’t join?",
+          answer:
+            "Confirm they have the right code and share the student classroom guide. Don’t post the code publicly.",
+          href: "/guides/teachers/classrooms",
+          linkText: "Set up a classroom",
+          keywords: "join code classroom student",
+        },
+        {
+          question: "Where can I tell whether a student is ready to start?",
+          answer:
+            "Check Roster for students in the classroom and Pending for students who haven’t finished joining.",
+          href: "/guides/teachers/classrooms",
+          linkText: "Set up a classroom",
+          keywords: "roster pending classroom",
+        },
+        {
+          question: "Is adding students enough to give them work?",
+          answer:
+            "No. Once students are in the class, assign a course so they have something to open.",
+          href: "/guides/teachers/assign-courses",
+          linkText: "See course assignment details",
+          keywords: "add students assign work course",
+        },
+        {
+          question: "Can students join without me adding them first?",
+          answer:
+            "Yes. Share the classroom join code directly with your students so they can follow the join guide.",
+          href: "/guides/teachers/add-students",
+          linkText: "Add students to a classroom",
+          keywords: "classroom code student join",
+        },
+        {
+          question: "What should I check before adding a student again?",
+          answer:
+            "Look in Roster and Pending first. If you find the student, follow up on their existing setup instead of adding a duplicate.",
+          href: "/guides/teachers/add-students",
+          linkText: "Add students to a classroom",
+          keywords: "duplicate student roster pending",
+        },
+        {
+          question: "What if the roster upload option isn’t available?",
+          answer:
+            "Add students individually with Add Student, or share the classroom join code.",
+          href: "/guides/teachers/add-students",
+          linkText: "Add students to a classroom",
+          keywords: "roster upload csv add student",
+          image: {
+            src: "/images/teacher-classroom-roster.png",
+            alt: "Add students to roster dialog with Single and Bulk paste options and a roster file upload area.",
+            caption: "Add students individually or prepare a roster for bulk entry.",
+          },
+        },
+        {
+          question: "Why can’t I find a student in Analytics?",
+          answer:
+            "Clear your filters and check that the student appears in the correct classroom’s Roster, not just in Pending.",
+          href: "/guides/teachers/student-progress",
+          linkText: "Review student progress",
+          keywords: "analytics search filters roster",
+        },
+        {
+          question: "Does a low completion percentage mean the student understood less?",
+          answer:
+            "Not necessarily. Completion tells you how much work is recorded as finished. Look at individual activities and available results before drawing conclusions.",
+          href: "/guides/teachers/student-progress",
+          linkText: "Review student progress",
+          keywords: "completion percentage understanding results",
+        },
+        {
+          question: "Where do I start if I only want to check one classroom?",
+          answer:
+            "Open the class under Classrooms and choose Analytics there instead of starting from the main sidebar.",
+          href: "/guides/teachers/student-progress",
+          linkText: "Review student progress",
+          keywords: "classroom analytics",
+        },
+        {
+          question: "Can I change my time zone here?",
+          answer:
+            "The Region section displays the time zone associated with your account. Contact your school administrator if it needs to be changed.",
+          href: "/guides/teachers/settings",
+          linkText: "Manage teacher settings",
+          keywords: "settings region timezone",
+        },
+        {
+          question: "Why is the curriculum already set for me?",
+          answer:
+            "A school’s configuration can determine the curriculum shown in your teaching preferences. Check with your school admin if it doesn’t match your school.",
+          href: "/guides/teachers/settings",
+          linkText: "Manage teacher settings",
+          keywords: "settings curriculum institution",
+        },
+        {
+          question: "Will changing my preferred grades update my existing courses?",
+          answer:
+            "No. These preferences help with course generation and do not change courses you have already created.",
+          href: "/guides/teachers/settings",
+          linkText: "Manage teacher settings",
+          keywords: "settings grades course preferences",
         },
         {
           question: "How do I set up a classroom?",
           answer:
-            "Create a classroom with a name, description, and grade level. Share its join code with students, or add students yourself or by importing a CSV roster.",
-          href: "/guides/educators#set-up-a-classroom",
+            "Create a classroom with its name, description, and grade level. Then share the join code or add students to the roster.",
+          href: "/guides/teachers/classrooms",
           linkText: "See classroom setup details",
-          keywords: "class roster import student code",
-          image: {
-            src: "/images/teacher-classroom-roster.png",
-            alt: "Add students to a classroom roster using a file upload or pasted CSV rows.",
-            caption: "Add students individually or import a roster file.",
-          },
+          keywords: "create classroom name grade roster",
         },
         {
-          question: "How do I assign courses to my classroom?",
+          question: "How do I create a course?",
           answer:
-            "Open Classrooms, choose Add courses, then browse Enya courses and add or copy a course to your classroom.",
-          href: "/guides/educators#review-and-assign-courses",
-          linkText: "See course assignment details",
-          keywords: "classroom assign browse copy",
+            "Start with a prompt or pre-made example, choose the grade and curriculum, answer the follow-up questions, and review the course when it is ready.",
+          href: "/guides/tutorials/create-a-course",
+          linkText: "See the course creation steps",
+          keywords: "course builder generate grade curriculum",
         },
         {
-          question: "Where can I review student learning?",
+          question: "How do I check who hasn’t started their work?",
           answer:
-            "Open Analytics to review information about your students and their learning.",
-          href: "/guides/educators#follow-learning-and-share-feedback",
-          linkText: "See the educator overview",
+            "Open the classroom’s Analytics tab or use the main Analytics page. Check completion and last activity before following up with a student.",
+          href: "/guides/teachers/student-progress",
+          linkText: "Review student progress",
           keywords: "progress analytics student",
         },
+        {
+          question: "What details help someone investigate the issue?",
+          answer:
+            "Include the page, the steps you took, and what you expected to happen. Mention your browser or device if it seems relevant, but don’t include student records.",
+          href: "/guides/teachers/settings/submit-problem",
+          linkText: "Submit a problem",
+          keywords: "feedback report issue browser device",
+        },
+        {
+          question: "Should I use Feedback for a question about a lesson?",
+          answer:
+            "Use Feedback for a problem with Enya itself. For questions about lesson instructions or curriculum, use your school’s usual communication channel.",
+          href: "/guides/teachers/settings/submit-problem",
+          linkText: "Submit a problem",
+          keywords: "feedback lesson curriculum",
+        },
+        {
+          question: "What if I can’t open Feedback?",
+          answer:
+            "Contact Enya Support and describe the issue without sending passwords or student information.",
+          href: "/support/contact",
+          linkText: "Contact Enya Support",
+          keywords: "feedback support access",
+        },
+        {
+          question: "Can I make the dashboard animate less?",
+          answer:
+            "Yes. In User Preferences, set Motion to Reduced Motion.",
+          href: "/guides/teachers/settings/accessibility-settings",
+          linkText: "Adjust accessibility settings",
+          keywords: "accessibility reduced motion",
+        },
+        {
+          question: "What does System mean for motion or theme?",
+          answer:
+            "Enya follows the matching appearance or motion preference on your device.",
+          href: "/guides/teachers/settings/accessibility-settings",
+          linkText: "Adjust accessibility settings",
+          keywords: "system theme motion device",
+        },
+        {
+          question: "Do these settings change what students see?",
+          answer:
+            "No. These preferences apply to your teacher account, not your students’ accounts.",
+          href: "/guides/teachers/settings/accessibility-settings",
+          linkText: "Adjust accessibility settings",
+          keywords: "student account teacher preferences",
+        },
+        {
+          question: "Why don’t I see Edit Course?",
+          answer:
+            "You may not have direct editing access to that course. Choose Copy to create a draft you can customize.",
+          href: "/guides/teachers/edit-course",
+          linkText: "Edit a course",
+          keywords: "course edit access copy draft",
+        },
+        {
+          question: "How do I delete a course?",
+          answer:
+            "Open the course’s Settings tab and use the Delete Course section. Deletion is permanent.",
+          href: "/guides/teachers/delete-course",
+          linkText: "Delete a course",
+          keywords: "course remove delete permanent",
+        },
+        {
+          question: "Which activity types can I add to a course?",
+          answer:
+            "The editor offers Reading, Quiz, Vocabulary, Matching, Presentation, Audio, Video, and Speech activities.",
+          href: "/guides/teachers/course-components",
+          linkText: "Explore activities",
+          keywords: "activity types reading quiz vocabulary matching",
+        },
+        {
+          question: "Will deleting a course also remove its content from my library?",
+          answer:
+            "No. The course is removed, but its content remains in your Content Library for reuse.",
+          href: "/guides/teachers/delete-course",
+          linkText: "Understand course deletion",
+          keywords: "delete course content library reuse",
+        },
+        {
+          question: "Where do I change a course’s title or grade levels?",
+          answer:
+            "Open the course’s Settings tab, edit the details, and select Save.",
+          href: "/guides/teachers/edit-course",
+          linkText: "Update course details",
+          keywords: "course title description grade levels",
+        },
+        {
+          question: "Can I reuse an activity I already created?",
+          answer:
+            "Yes. In Add an activity, switch to From library and select existing content.",
+          href: "/guides/teachers/course-components",
+          linkText: "Explore activities",
+          keywords: "reuse activity content library",
+        },
+        {
+          question: "Can I undo a course deletion?",
+          answer:
+            "No. Course deletion is permanent, so cancel the confirmation if you’re unsure.",
+          href: "/guides/teachers/delete-course",
+          linkText: "Review course deletion",
+          keywords: "undo restore course delete",
+        },
+        {
+          question: "Can I edit a course I didn’t create?",
+          answer:
+            "If Edit Course isn’t available, use Copy to create a draft without changing the original.",
+          href: "/guides/teachers/edit-course",
+          linkText: "See course editing options",
+          keywords: "edit another teacher course copy",
+        },
+        {
+          question: "When do I add an audio or video file?",
+          answer:
+            "Create the activity first, then attach its link or file from the Build panel.",
+          href: "/guides/teachers/course-components",
+          linkText: "See activity type details",
+          keywords: "audio video file link build panel",
+        },
+        ...guideFaqEntries.filter((entry) => entry.role === "educator"),
       ],
     },
     {
       title: "Students",
       role: "student",
       questions: [
-        ...commonQuestions,
         {
-          question: "How do I find courses?",
+          question: "What do I do if my teacher gave me a classroom code but I don’t have an account?",
           answer:
-            "Choose Explore to browse available courses. Search the course library, filter by grade, and open a course to work through its activities.",
-          href: "/guides/students#explore-courses",
-          linkText: "See how to explore courses",
+            "Use the classroom-code setup steps and follow your teacher’s instructions. If you already have a student account, start from Classrooms instead.",
+          href: "/guides/students/account-creation/classroom-code",
+          linkText: "Set up with a classroom code",
+          keywords: "student onboarding setup password first activities",
+        },
+        {
+          question: "Where is the course my teacher asked me to finish?",
+          answer:
+            "Open Classrooms, choose your class, and look in its course list. If the class appears but the course doesn’t, ask your teacher to check the assignment.",
+          href: "/guides/students/classrooms/start-classroom-course",
+          linkText: "Find a classroom course",
           keywords: "browse search grade activities",
         },
         {
@@ -119,7 +496,7 @@ export const FaqDirectory = () => {
           question: "Where can I check my skill progress?",
           answer:
             "Open Skills to review your skill progress. Completing activities can add to this view.",
-          href: "/guides/students#practice-and-track-progress",
+          href: "/guides/students/homepage/explore-dashboard",
           linkText: "See student progress options",
           keywords: "skills progress activities",
           image: {
@@ -129,98 +506,559 @@ export const FaqDirectory = () => {
           },
         },
         {
-          question: "How does XP work?",
+          question: "Why did I stop earning XP from games today?",
           answer:
-            "XP is earned through course activities and games. Check the XP summary on your student dashboard for your totals and the current daily game XP limit.",
+            "Check the XP summary on Home. You may have reached the daily game XP limit shown there.",
           href: "/guides/tutorials/how-xp-works",
           linkText: "Read how XP works",
           keywords: "points games rewards daily limit",
         },
+        ...guideFaqEntries.filter((entry) => entry.role === "student"),
       ],
     },
     {
       title: "Parents",
       role: "parent",
       questions: [
-        ...commonQuestions,
         {
-          question: "How can I check my child's recent activity?",
+          question: "Where should I go to see what my child did recently?",
           answer:
-            "Open Home to see recent activity for your connected students. Activity cards can show completed videos or quizzes, including a video duration or quiz score.",
-          href: "/guides/parents#start-at-home",
-          linkText: "See the Parent Home overview",
+            "Start on Home for recent activity across connected children. Open Students to focus on one child.",
+          href: "/guides/parents/homepage",
+          linkText: "Explore your parent dashboard",
           keywords: "home progress video quiz",
           image: {
-            src: "/images/parent-home-activity.png",
-            alt: "Parent Home showing two recent learning activity cards.",
-            caption: "Recent activity appears on Parent Home.",
+            src: "/images/parent-home-empty-state.png",
+            alt: "Parent Home recent activity panel in its empty state.",
+            caption: "Home shows an empty state when no recent activity is available.",
           },
         },
         {
-          question: "How do I find courses for my child?",
+          question: "Can I assign a course to one child without assigning it to everyone?",
           answer:
-            "Open Courses to browse Enya courses, search the library, filter by grade, and preview a course before assigning it.",
-          href: "/guides/parents#browse-courses",
-          linkText: "See how to browse courses",
+            "Yes. In Courses, select Assign, choose the child or children, and confirm.",
+          href: "/guides/parents/assign-course",
+          linkText: "Assign a course to your child",
           keywords: "assign course grade search",
           image: {
             src: "/images/parent-course-library.png",
-            alt: "Parent Courses page with course search, a grade filter, and course cards.",
-            caption: "Browse Enya courses from the parent dashboard.",
+            alt: "Parent Courses page with a search field, grade filter, course cards, and Assign buttons.",
+            caption: "Search the course library and choose a course to assign.",
           },
         },
         {
-          question: "Where can I find school resources?",
+          question: "A classroom says Pending. What should I do?",
           answer:
-            "Open Resources to browse materials shared by your child's school. Search by title or description, filter by resource type, then preview or download available items.",
-          href: "/guides/parents#find-school-resources",
-          linkText: "See how to find school resources",
-          keywords: "materials download preview",
-        },
-        {
-          question: "What if my child has not finished joining a classroom?",
-          answer:
-            "Home may show a Pending card with a classroom join code. Share the code with your child so they can enter it in Enya Learning.",
-          href: "/guides/parents#start-at-home",
-          linkText: "See the Parent Home overview",
+            "Share the displayed join code privately with your child so they can finish joining in their student account.",
+          href: "/guides/parents/homepage",
+          linkText: "Explore your parent dashboard",
           keywords: "pending code classroom join",
         },
+        {
+          question: "What if my child isn’t listed after I sign in?",
+          answer:
+            "Check that you used the invited email address. If your child is still missing, ask your school to confirm the connection.",
+          href: "/guides/parent-onboarding",
+          linkText: "Review parent account setup",
+          keywords: "child missing sign in account invitation",
+        },
+        {
+          question: "Do I use my child’s login to set up my account?",
+          answer:
+            "No. Use your own email for your parent account. Your child’s credentials are for their student account.",
+          href: "/guides/parent-onboarding",
+          linkText: "Review parent account setup",
+          keywords: "parent account child login email",
+        },
+        {
+          question: "What if the invitation has expired or was sent to an old email?",
+          answer:
+            "Ask the sender to confirm your current email and issue a new invitation. Don’t forward the old invitation link.",
+          href: "/guides/parent-onboarding",
+          linkText: "Review parent account setup",
+          keywords: "invitation expired old email",
+        },
+        {
+          question: "What does Pending mean on a classroom card?",
+          answer:
+            "Your child still needs to finish joining that classroom. If you see a join code, share it privately with your child.",
+          href: "/guides/parents/homepage",
+          linkText: "Explore your parent dashboard",
+          keywords: "pending classroom join code",
+        },
+        {
+          question: "What should I do if Home doesn’t show any activity yet?",
+          answer:
+            "Open Students to check that your child is connected. If they’re listed, check whether they’ve completed any course activities yet.",
+          href: "/guides/parents/homepage",
+          linkText: "Explore your parent dashboard",
+          keywords: "home no activity connected child",
+        },
+        {
+          question: "How can I avoid mixing up activity for my children?",
+          answer:
+            "Open Students and choose one child to review their individual progress.",
+          href: "/guides/parents/student-progress",
+          linkText: "Follow your child’s progress",
+          keywords: "multiple children activity profile",
+        },
+        {
+          question: "What if I can’t find my child?",
+          answer:
+            "Make sure you’re signed in with the parent account connected to your child. If they’re still missing, ask your school to confirm the connection.",
+          href: "/guides/parents/student-progress",
+          linkText: "Follow your child’s progress",
+          keywords: "child missing parent account",
+        },
+        {
+          question: "Where can I see work my child chose to share?",
+          answer:
+            "Check their portfolio on the student profile. The portfolio is a collection of work, not a list of every completed activity.",
+          href: "/guides/parents/view-child-portfolio",
+          linkText: "View your child’s portfolio",
+          keywords: "portfolio shared work activities",
+        },
+        {
+          question: "Should I use Home or Students to check progress?",
+          answer:
+            "Use Home for recent activity across connected children. Use Students to focus on one child and look at an individual course.",
+          href: "/guides/parents/student-progress",
+          linkText: "Follow your child’s progress",
+          keywords: "home students progress child",
+        },
+        {
+          question: "What if I can’t find a course?",
+          answer:
+            "Clear the grade filter and try a shorter search term. If you’re looking for an assignment from school, ask your child’s teacher where to find it.",
+          href: "/guides/parents/browse-courses",
+          linkText: "Find courses for your child",
+          keywords: "course search grade filter",
+        },
+        {
+          question: "Why is Assign unavailable?",
+          answer:
+            "You need at least one linked child. Check Students before trying again.",
+          href: "/guides/parents/assign-course",
+          linkText: "Assign a course to your child",
+          keywords: "assign unavailable linked child",
+        },
+        {
+          question: "Can I assign a course to more than one child?",
+          answer:
+            "Yes. Select both children in the assignment dialog before confirming.",
+          href: "/guides/parents/assign-course",
+          linkText: "Assign a course to your child",
+          keywords: "assign course multiple children",
+        },
+        {
+          question: "A teacher shared a handout, but I can’t find it. What should I check?",
+          answer:
+            "Clear the type filter and search for a word from the title. If it’s still missing, ask the teacher whether the item was shared with parents.",
+          href: "/guides/parents/school-resources",
+          linkText: "Find school resources",
+          keywords: "resource handout search filter",
+        },
+        {
+          question: "Is Resources where I check whether my child finished an assignment?",
+          answer:
+            "No. Resources is for shared materials. Go to Students to review your child’s available course progress.",
+          href: "/guides/parents/student-progress",
+          linkText: "Follow your child’s progress",
+          keywords: "resources assignment progress",
+        },
+        {
+          question: "Where do I look if I want to give my child an Enya course?",
+          answer:
+            "Use Courses to preview and assign a course. Opening a resource does not assign work.",
+          href: "/guides/parents/assign-course",
+          linkText: "Assign a course to your child",
+          keywords: "course assign resources",
+        },
+        {
+          question: "Will my settings change my child’s account?",
+          answer:
+            "Editing your profile changes your parent account, not your child’s profile.",
+          href: "/guides/parents/settings",
+          linkText: "Manage your parent settings",
+          keywords: "settings parent child profile",
+        },
+        {
+          question: "Why did my theme change on one device but not another?",
+          answer:
+            "Theme, sound effects, and motion are saved on the device where you change them. Set them again on another device if needed.",
+          href: "/guides/parents/settings",
+          linkText: "Manage your parent settings",
+          keywords: "theme device sound motion",
+        },
+        {
+          question: "Can I connect my child from Settings?",
+          answer:
+            "Start in Students, not Settings. If your child doesn’t appear, review the parent account setup steps.",
+          href: "/guides/parent-onboarding",
+          linkText: "Review parent account setup",
+          keywords: "settings connect child onboarding",
+        },
+        {
+          question: "What details help someone investigate the issue?",
+          answer:
+            "Include the page, the steps you took, and what you expected to happen. Mention your browser or device if it seems relevant, but leave out private details about your child.",
+          href: "/guides/parents/settings/submit-problem",
+          linkText: "Submit a problem",
+          keywords: "feedback report issue browser device",
+        },
+        {
+          question: "Should I use Feedback for a question about schoolwork?",
+          answer:
+            "Use Feedback for a problem with Enya itself. For questions about an assignment or your child’s learning, contact their teacher.",
+          href: "/guides/parents/settings/submit-problem",
+          linkText: "Submit a problem",
+          keywords: "feedback schoolwork teacher assignment",
+        },
+        {
+          question: "What if I can’t open Feedback or sign in?",
+          answer:
+            "Contact Enya Support. Never send your password or a verification code.",
+          href: "/support/contact",
+          linkText: "Contact Enya Support",
+          keywords: "feedback sign in support password",
+        },
+        {
+          question: "Can I make the dashboard animate less?",
+          answer:
+            "Yes. In User Preferences, set Motion to Reduced Motion.",
+          href: "/guides/parents/settings/accessibility-settings",
+          linkText: "Adjust accessibility settings",
+          keywords: "accessibility reduced motion",
+        },
+        {
+          question: "What does System mean for motion or theme?",
+          answer:
+            "Enya follows the matching appearance or motion preference on your device.",
+          href: "/guides/parents/settings/accessibility-settings",
+          linkText: "Adjust accessibility settings",
+          keywords: "system theme motion device",
+        },
+        {
+          question: "Can I adjust my child’s sound and motion from here?",
+          answer:
+            "No. These preferences apply to your parent account, not your child’s account.",
+          href: "/guides/parents/settings/accessibility-settings",
+          linkText: "Adjust accessibility settings",
+          keywords: "child sound motion preferences",
+        },
+        {
+          question: "What does Already enrolled mean?",
+          answer:
+            "Your child is already enrolled in the course, so their checkbox is selected and can’t be changed in the assignment dialog.",
+          href: "/guides/parents/assign-course",
+          linkText: "Review course assignment",
+          keywords: "already enrolled course checkbox",
+        },
+        {
+          question: "Can I add or edit portfolio items for my child?",
+          answer:
+            "No. The parent view lets you see and like shared work; your child manages what they add to the portfolio.",
+          href: "/guides/parents/view-child-portfolio",
+          linkText: "View your child’s portfolio",
+          keywords: "parent edit add portfolio work",
+        },
+        {
+          question: "Can I comment on my child’s portfolio items?",
+          answer:
+            "The parent portfolio view currently offers a Like reaction. Contact your child’s teacher with questions about the work.",
+          href: "/guides/parents/view-child-portfolio",
+          linkText: "View your child’s portfolio",
+          keywords: "portfolio comments like reaction",
+        },
+        ...guideFaqEntries.filter((entry) => entry.role === "parent"),
       ],
     },
+    {
+      title: "Admins",
+      role: "admin",
+      questions: [
+        {
+          question: "A teacher says the invitation never arrived. What should I check first?",
+          answer:
+            "Search Sent Invitations by their work email. Check the address and status before sending another invitation.",
+          href: "/guides/admins/invite-teachers",
+          linkText: "Invite a teacher",
+          keywords: "teacher invitation email",
+        },
+        {
+          question: "Where do I check whether a student is listed under my school?",
+          answer:
+            "Open User Management → Students and search by name. Ask the teacher to check their Roster if you need to confirm a classroom.",
+          href: "/guides/admins/find-school-users",
+          linkText: "Find educators and students",
+          keywords: "roster directory student search",
+        },
+        {
+          question: "When should I use Resources instead of Knowledge Base?",
+          answer:
+            "Use Resources for shared materials to preview or download. Use Knowledge Base for curriculum references and source collections.",
+          href: "/guides/admins/school-resources",
+          linkText: "Browse school resources",
+          keywords: "curriculum source material download",
+        },
+        {
+          question: "Can I create an admin account without an invitation?",
+          answer:
+            "No. Ask your school’s Enya contact to arrange access. If your link has expired, ask the sender for a new invitation.",
+          href: "/guides/admins/account-creation",
+          linkText: "Review admin account setup",
+          keywords: "account creation invitation access",
+        },
+        {
+          question: "I already accepted the link. Do I open it each time?",
+          answer:
+            "No. Use normal Enya sign-in after completing setup. Contact the sender if they invited the wrong email address.",
+          href: "/guides/admins/account-creation",
+          linkText: "Review admin account setup",
+          keywords: "accepted invitation sign in",
+        },
+        {
+          question: "I signed in but don’t see User Management. What should I check?",
+          answer:
+            "Make sure you’re in the administrator account created from the invitation. If the dashboard still looks wrong, ask the sender to confirm your role.",
+          href: "/guides/admins/account-creation",
+          linkText: "Review admin account setup",
+          keywords: "user management admin role dashboard",
+        },
+        {
+          question: "Where do I check whether a teacher signed up?",
+          answer:
+            "Open User Management → Invitations and check Sent Invitations. The status shows whether they completed sign-up.",
+          href: "/guides/admins/invite-teachers",
+          linkText: "Invite a teacher",
+          keywords: "teacher signed up invitation status",
+        },
+        {
+          question: "A new teacher isn’t in the Educators list yet. Where should I look?",
+          answer:
+            "Check Sent Invitations by work email to see whether they finished signing up.",
+          href: "/guides/admins/homepage",
+          linkText: "Explore the admin dashboard",
+          keywords: "educators list teacher invitation",
+        },
+        {
+          question: "Where do I look for a particular student instead of a total?",
+          answer:
+            "Open User Management → Students and search by name.",
+          href: "/guides/admins/find-school-users",
+          linkText: "Find educators and students",
+          keywords: "student search user management",
+        },
+        {
+          question: "What do Pending and Signed Up mean?",
+          answer:
+            "Pending means the teacher has not finished signing up. Signed Up means they completed sign-up. If they can’t find the email, verify the address and ask them to check their spam folder.",
+          href: "/guides/admins/invite-teachers",
+          linkText: "Invite a teacher",
+          keywords: "pending signed up teacher invitation",
+        },
+        {
+          question: "What should I check if an invitation doesn’t appear?",
+          answer:
+            "In Sent Invitations, select All Invitations, clear the search, then search for the teacher’s work email. If the send failed, verify the details and try again.",
+          href: "/guides/admins/invite-teachers",
+          linkText: "Invite a teacher",
+          keywords: "sent invitation search email",
+        },
+        {
+          question: "The teacher shows as Signed Up but can’t get in. Should I invite them again?",
+          answer:
+            "Start with sign-in, not another invitation. Ask them to use the account they set up and follow the password reset steps if needed.",
+          href: "/guides/admins/invite-teachers",
+          linkText: "Invite a teacher",
+          keywords: "signed up sign in password reset",
+        },
+        {
+          question: "Where do I see whether an educator finished signing up?",
+          answer:
+            "Use Sent Invitations, not the dashboard count. Check an invitation’s status before sending another one.",
+          href: "/guides/admins/find-school-users",
+          linkText: "Find educators and students",
+          keywords: "educator invitation signup status",
+        },
+        {
+          question: "Why doesn’t the student search show the student I expected?",
+          answer:
+            "Check your filters and the name spelling, then confirm the student is set up under your school.",
+          href: "/guides/admins/find-school-users",
+          linkText: "Find educators and students",
+          keywords: "student directory search filters",
+        },
+        {
+          question: "Where should I check whether a student is in a specific class?",
+          answer:
+            "Ask the classroom teacher to check the class’s Roster. Finding a student in the school directory does not confirm their classroom membership.",
+          href: "/guides/admins/find-school-users",
+          linkText: "Find educators and students",
+          keywords: "student class roster membership",
+        },
+        {
+          question: "Where should I look for a school handout?",
+          answer:
+            "Start with Resources. Knowledge Base is where you look for curriculum references and source collections.",
+          href: "/guides/admins/school-resources",
+          linkText: "Browse school resources",
+          keywords: "handout resources knowledge base",
+          image: {
+            src: "/images/admin-knowledge-base.jpg",
+            alt: "School Knowledge Base showing curriculum source collections.",
+            caption: "Knowledge Base is for curriculum references and source collections.",
+          },
+        },
+        {
+          question: "Why can I see a resource that a parent can’t find?",
+          answer:
+            "Visibility depends on who the resource was shared with. Check its audience before sharing it again, and don’t forward files containing private information.",
+          href: "/guides/admins/school-resources",
+          linkText: "Browse school resources",
+          keywords: "resource audience visibility parents",
+        },
+        {
+          question: "Can I assign a course from Knowledge Base?",
+          answer:
+            "No. Browsing a source isn’t the same as assigning a course. Teachers use the classroom’s course assignment tools.",
+          href: "/guides/admins/school-resources",
+          linkText: "Browse school resources",
+          keywords: "knowledge base course assignment",
+        },
+        {
+          question: "Can I share a resource with everyone at my school?",
+          answer:
+            "Yes. Choose Everyone in Institution under Visible To.",
+          href: "/guides/admins/upload-resources",
+          linkText: "Upload a shared resource",
+          keywords: "resource audience institution",
+          image: {
+            src: "/images/admin-resource-upload.png",
+            alt: "Admin Create Content form with resource details and audience controls.",
+            caption: "Choose an audience when you upload a resource.",
+          },
+        },
+        {
+          question: "Can I upload a file larger than 10 MB?",
+          answer:
+            "No. Choose a file no larger than 10 MB, or use Attach Link if the material is hosted at an HTTP or HTTPS address.",
+          href: "/guides/admins/upload-resources",
+          linkText: "Upload a shared resource",
+          keywords: "resource file limit link",
+        },
+        {
+          question: "Should I upload curriculum sources here?",
+          answer:
+            "No. Use Knowledge Base for curriculum references and source collections. Resources is for materials users can preview or download.",
+          href: "/guides/admins/upload-resources",
+          linkText: "Upload a shared resource",
+          keywords: "curriculum sources resources knowledge base",
+        },
+        {
+          question: "Will changing the language here change it for my school?",
+          answer:
+            "No. This page changes your own preferences, not the preferences of other users.",
+          href: "/guides/admins/settings",
+          linkText: "Manage admin settings",
+          keywords: "settings language school preferences",
+        },
+        {
+          question: "Do I use Settings to update a teacher’s access?",
+          answer:
+            "No. Start in User Management. Settings is for your own account.",
+          href: "/guides/admins/find-school-users",
+          linkText: "Find educators and students",
+          keywords: "settings teacher access user management",
+        },
+        {
+          question: "Can I change the school time zone on this page?",
+          answer:
+            "No. The time zone shown in Region is read-only here. Contact support if your school configuration needs to be corrected.",
+          href: "/guides/admins/settings",
+          linkText: "Manage admin settings",
+          keywords: "region timezone school support",
+        },
+        {
+          question: "What details help someone investigate the issue?",
+          answer:
+            "Include the page, the steps you took, and what you expected to happen. Describe how many people or areas are affected without sharing individual account details.",
+          href: "/guides/admins/settings/submit-problem",
+          linkText: "Submit a problem",
+          keywords: "feedback issue steps impact",
+        },
+        {
+          question: "Should I use Feedback to request a school account change?",
+          answer:
+            "Use Feedback for a problem with Enya itself. For school access or account changes, follow your school’s normal administration process.",
+          href: "/guides/admins/settings/submit-problem",
+          linkText: "Submit a problem",
+          keywords: "feedback account change school",
+        },
+        {
+          question: "What if I can’t open Feedback?",
+          answer:
+            "Contact Enya Support and describe the issue without sending passwords or private user information.",
+          href: "/support/contact",
+          linkText: "Contact Enya Support",
+          keywords: "feedback access support",
+        },
+        {
+          question: "Can I make the dashboard animate less?",
+          answer:
+            "Yes. In User Preferences, set Motion to Reduced Motion.",
+          href: "/guides/admins/settings/accessibility-settings",
+          linkText: "Adjust accessibility settings",
+          keywords: "accessibility reduced motion",
+        },
+        {
+          question: "What does System mean for motion or theme?",
+          answer:
+            "Enya follows the matching appearance or motion preference on your device.",
+          href: "/guides/admins/settings/accessibility-settings",
+          linkText: "Adjust accessibility settings",
+          keywords: "system theme motion device",
+        },
+        {
+          question: "Do these settings change my school’s preferences?",
+          answer:
+            "No. These preferences apply to your admin account, not other users or school-wide settings.",
+          href: "/guides/admins/settings/accessibility-settings",
+          linkText: "Adjust accessibility settings",
+          keywords: "school preferences admin account",
+        },
+        ...guideFaqEntries.filter((entry) => entry.role === "admin"),
+      ],
+    },
+    {
+      title: "General",
+      role: "general",
+      questions: commonQuestions,
+    },
+  ];
+
+  const roleTabs = [
+    { role: "general", label: "General" },
+    { role: "student", label: "Students" },
+    { role: "educator", label: "Teachers" },
+    { role: "parent", label: "Parents" },
+    { role: "admin", label: "Admins" },
   ];
 
   const [query, setQuery] = useState("");
   const searchTerm = query.trim().toLowerCase();
-  const roleOrderedSections = role
-    ? [
-        ...sections
-          .filter((section) => section.role === role)
-          .map((section) => ({
-            ...section,
-            questions: [
-              ...section.questions.filter((item) => !commonQuestions.includes(item)),
-              ...section.questions.filter((item) => commonQuestions.includes(item)),
-            ],
-          })),
-        ...sections.filter((section) => section.role !== role),
-      ]
-    : sections;
-  const filteredSections = roleOrderedSections
-    .map((section) => ({
-      ...section,
-      questions: section.questions.filter((item) =>
-        `${section.title} ${item.question} ${item.answer} ${item.keywords}`
-          .toLowerCase()
-          .includes(searchTerm),
-      ),
-    }))
-    .filter((section) => section.questions.length > 0);
-  const resultCount = filteredSections.reduce(
-    (count, section) => count + section.questions.length,
-    0,
+  useEffect(() => {
+    if (role) setActiveRole(role);
+  }, [role]);
+
+  const activeSection = sections.find((section) => section.role === activeRole);
+  const filteredQuestions = (activeSection?.questions ?? []).filter((item) =>
+    `${item.question} ${item.answer} ${item.keywords}`
+      .toLowerCase()
+      .includes(searchTerm),
   );
   const roleLabel =
-    role === "educator" ? "Educator" : role === "parent" ? "Parent" : "Student";
+    roleTabs.find((tab) => tab.role === activeRole)?.label ?? "Students";
 
   return (
     <div className="help-faq-directory">
@@ -237,38 +1075,83 @@ export const FaqDirectory = () => {
           placeholder="Search by question or topic, such as XP or classroom"
         />
         <p className="help-guide-search__status" aria-live="polite">
-          {`${role ? `${roleLabel} questions first. ` : ""}Showing ${resultCount} FAQ entries`}
+          {`Showing ${filteredQuestions.length} ${roleLabel.toLowerCase()} FAQ entries`}
         </p>
       </div>
-      {filteredSections.length > 0 ? (
-        <div className="help-faq-sections">
-          {filteredSections.map((section) => (
-            <section className="help-faq-section" key={section.title}>
-              <h2>{section.title}</h2>
-              <div className="help-faq-list">
-                {section.questions.map((item) => (
-                  <details className="help-faq-accordion" key={item.question}>
-                    <summary>{item.question}</summary>
-                    <div className="help-faq-accordion__answer">
-                      <p>{item.answer}</p>
-                      {item.image && (
-                        <Frame caption={item.image.caption} className="my-4">
-                          <img src={item.image.src} alt={item.image.alt} />
-                        </Frame>
-                      )}
-                      <a href={item.href}>{item.linkText}</a>
-                    </div>
-                  </details>
-                ))}
-              </div>
-            </section>
+        <div
+          className="help-faq-tabs"
+          role="tablist"
+          aria-label="FAQs by role"
+          onKeyDown={(event) => {
+            const currentIndex = roleTabs.findIndex(
+              (tab) => tab.role === activeRole,
+            );
+            let nextIndex = currentIndex;
+
+            if (event.key === "ArrowRight") {
+              nextIndex = (currentIndex + 1) % roleTabs.length;
+            } else if (event.key === "ArrowLeft") {
+              nextIndex = (currentIndex - 1 + roleTabs.length) % roleTabs.length;
+            } else if (event.key === "Home") {
+              nextIndex = 0;
+            } else if (event.key === "End") {
+              nextIndex = roleTabs.length - 1;
+            }
+
+            if (nextIndex !== currentIndex) {
+              event.preventDefault();
+              const nextRole = roleTabs[nextIndex].role;
+              setActiveRole(nextRole);
+              document.getElementById(`faq-tab-${nextRole}`)?.focus();
+            }
+          }}
+        >
+          {roleTabs.map((tab) => (
+            <button
+              aria-controls={`faq-panel-${tab.role}`}
+              aria-selected={activeRole === tab.role}
+              className="help-faq-tabs__tab"
+              id={`faq-tab-${tab.role}`}
+              key={tab.role}
+              onClick={() => setActiveRole(tab.role)}
+              role="tab"
+              tabIndex={activeRole === tab.role ? 0 : -1}
+              type="button"
+            >
+              {tab.label}
+            </button>
           ))}
         </div>
-      ) : (
-        <p className="help-guide-search__empty">
-          No matching FAQs. Try another question or topic.
-        </p>
-      )}
+        <section
+          aria-labelledby={`faq-tab-${activeRole}`}
+          className="help-faq-tabs__panel"
+          id={`faq-panel-${activeRole}`}
+          role="tabpanel"
+          tabIndex={0}
+        >
+          {filteredQuestions.length > 0 ? (
+            <div className="help-faq-list">
+              {filteredQuestions.map((item) => (
+                <details className="help-faq-accordion" key={item.question}>
+                  <summary>{item.question}</summary>
+                  <div className="help-faq-accordion__answer">
+                    <p>{item.answer}</p>
+                    {item.image && (
+                      <Frame caption={item.image.caption} className="my-4">
+                        <img src={item.image.src} alt={item.image.alt} />
+                      </Frame>
+                    )}
+                    <a href={item.href}>{item.linkText}</a>
+                  </div>
+                </details>
+              ))}
+            </div>
+          ) : (
+            <p className="help-guide-search__empty">
+              No matching {roleLabel.toLowerCase()} FAQs. Try another question or topic.
+            </p>
+          )}
+        </section>
     </div>
   );
 };
