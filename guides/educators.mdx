@@ -1,65 +1,58 @@
 ---
-title: "Teacher overview"
-description: "Get oriented to the main teaching and classroom areas in Enya Learning."
+title: "Welcome, teachers!"
+sidebarTitle: "Introduction"
+description: "Get oriented to the courses, classrooms, and progress tools in your teacher dashboard."
 ---
 
-Enya Learning helps educators build courses and follow student learning.
+Welcome to your teacher dashboard! Build or adapt courses, organize your students into classrooms, and see how learning is progressing.
 
-<Frame caption="Create a course, set up a classroom, and explore the tools available to educators.">
+Take a quick tour of your courses, classrooms, and analytics. When you’re ready, [set up your teacher account](/guides/teacher-onboarding) or explore the [teacher guides](/guides/teachers/homepage).
+
+<Frame caption="A quick walkthrough of the teacher dashboard and teaching tools.">
   <video
     controls
-    muted={false}
     playsInline
     preload="metadata"
     poster="/images/teacher-overview-poster.jpg"
     src="/videos/teacherdashboard.mp4"
-    className="w-full aspect-video rounded-xl"
+    className="role-overview-video w-full aspect-video rounded-xl"
     aria-label="Teacher dashboard walkthrough"
   >
     Your browser does not support HTML video. <a href="/videos/teacherdashboard.mp4">Download the walkthrough video</a>.
   </video>
 </Frame>
 
-## Create a course
+<CardGroup cols={2}>
+  <Card title="Set up your account" icon="user-round-plus" href="/guides/teacher-onboarding">
+    Finish your educator setup and open your dashboard.
+  </Card>
+  <Card title="Create a course" icon="book-open-check" href="/guides/tutorials/create-a-course">
+    Plan, generate, and review a course for your learners.
+  </Card>
+  <Card title="Set up a classroom" icon="school" href="/guides/teachers/classrooms">
+    Create a class, add students, and give them a course.
+  </Card>
+  <Card title="Review student progress" icon="chart-no-axes-column-increasing" href="/guides/teachers/student-progress">
+    Use Analytics to see who has started and where to follow up.
+  </Card>
+</CardGroup>
 
-1. Start with your own course prompt or choose a pre-made example.
-2. Select the grade and curriculum for the course.
-3. Answer the follow-up questions. More detail helps tailor the course to your needs.
-4. Add presentations, videos, quizzes, or resources from Enya or your collection.
-5. Start generation. You can continue setting up your classroom while the course is prepared.
+## FAQ
 
-<Frame caption="Draft a course prompt and choose its grade and curriculum.">
-  <img src="/images/teacher-course-creation.png" alt="Course builder with a prompt field and grade and curriculum selectors." />
-</Frame>
+<AccordionGroup>
+<Accordion title="I created a course. Will my students see it automatically?">
+  No. Open the classroom and [assign the course](/guides/teachers/assign-courses) before asking students to start.
+</Accordion>
 
-## Set up a classroom
+<Accordion title="Where should I check whether a student joined my class?">
+  Open the classroom and check **Roster**. Students who have not finished joining may appear under **Pending**.
+</Accordion>
 
-Create a classroom with a name, description, and grade level. Share its join code with students, or present the code to your class. From the class dashboard, review attendees, available courses, and analytics.
+<Accordion title="Where can I see who has started their work?">
+  Open **Analytics** in the sidebar, or choose **Analytics** inside a classroom to focus on that class.
+</Accordion>
+</AccordionGroup>
 
-To add students yourself, use **Add Student**. You can also import students from a CSV file.
-
-<Frame caption="Add students with a roster file or paste roster rows.">
-  <img src="/images/teacher-classroom-roster.png" alt="Add students to roster dialog with file upload and CSV paste options." />
-</Frame>
-
-## Review and assign courses
-
-Open a course to review its units and activities. Use the course details menu to edit the title or change the course card image by generating a new one or providing your own. Select a course section to review its components, and edit or remove items as needed.
-
-When the course is ready, open **Classrooms** and choose **Add courses** to assign it. Browse Enya courses to review their units and activities. You can copy a course or add it directly to your classroom. Use **Print** when you need a paper copy.
-
-## Add knowledge sources
-
-Open **Resources** to browse materials shared with you. If **Knowledge Base** appears in your sidebar, use it to browse curriculum resources by region and add sources to courses.
-
-<Frame caption="Browse partner assets and curriculum resources in Knowledge Base when it is available.">
-  <img src="/images/teacher-knowledge-base.png" alt="Knowledge Base page showing partner assets and Alberta curriculum resource cards." />
-</Frame>
-
-## Follow learning and share feedback
-
-Open **Analytics** to review information about your students and their learning. To send feedback about Enya Learning, open **Feedback** in the lower-left area of the dashboard.
-
-The tools available to you may depend on your role and school or program setup.
-
-[Back to the guide home](/guides)
+<p className="text-sm text-muted-foreground">
+  Looking for another dashboard? <a href="/guides/students">Students</a> can find courses and practise, <a href="/guides/parents">parents</a> can follow their child’s learning, and <a href="/guides/admins">school admins</a> can manage school users.
+</p>
