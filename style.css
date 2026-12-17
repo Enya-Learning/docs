@@ -87,6 +87,12 @@
   background-color: #eaf0ff;
 }
 
+html.dark #content img[src$="/images/home-educators.png"],
+html.dark #content img[src$="/images/home-students.png"],
+html.dark #content img[src$="/images/home-parents.png"] {
+  filter: invert(1);
+}
+
 @media (min-width: 1024px) {
   #content .help-course-card img {
     height: 12rem;
