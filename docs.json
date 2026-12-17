@@ -33,145 +33,154 @@
         "pages": ["guides/getting-started"]
       },
       {
-        "group": "Students",
-        "icon": "graduation-cap",
-        "pages": [
-          "guides/students",
-          {
-            "group": "Account Creation",
-            "expanded": true,
-            "pages": [
-              "guides/student-onboarding",
-              "guides/students/account-creation/classroom-code"
-            ]
-          },
-          {
-            "group": "Homepage",
-            "expanded": true,
-            "pages": ["guides/students/homepage/explore-dashboard"]
-          },
-          {
-            "group": "Courses",
-            "expanded": true,
-            "pages": [
-              "guides/students/courses/start-first-course",
-              "guides/students/courses/complete-video",
-              "guides/students/courses/rate-activity",
-              "guides/students/courses/explore-courses"
-            ]
-          },
-          {
-            "group": "Classrooms",
-            "expanded": true,
-            "pages": [
-              "guides/tutorials/joining-a-classroom",
-              "guides/students/classrooms/start-classroom-course"
-            ]
-          },
-          {
-            "group": "Games",
-            "expanded": true,
-            "pages": [
-              "guides/students/games/play-games",
-              "guides/students/games/join-leaderboards",
-              "guides/tutorials/how-xp-works"
-            ]
-          },
-          {
-            "group": "Profile",
-            "expanded": true,
-            "pages": [
-              "guides/students/profile/select-avatar",
-              "guides/students/profile/showcase-work"
-            ]
-          },
-          {
-            "group": "Settings",
-            "expanded": true,
-            "pages": [
-              "guides/students/settings/user-preferences",
-              "guides/students/settings/submit-problem",
-              "guides/students/settings/accessibility-settings"
-            ]
-          }
-        ]
-      },
-      {
-        "group": "Teachers",
-        "icon": "book-open-check",
-        "pages": [
-          "guides/educators",
-          { "group": "Account Creation", "expanded": true, "pages": ["guides/teacher-onboarding"] },
-          { "group": "Homepage", "expanded": true, "pages": ["guides/teachers/homepage"] },
-          {
-            "group": "Courses",
-            "expanded": true,
-            "pages": [
-              "guides/tutorials/create-a-course",
-              "guides/teachers/edit-course",
-              "guides/teachers/delete-course",
-              "guides/teachers/course-components",
-              "guides/teachers/assign-courses"
-            ]
-          },
-          { "group": "Classrooms", "expanded": true, "pages": ["guides/teachers/classrooms", "guides/teachers/add-students"] },
-          { "group": "Analytics", "expanded": true, "pages": ["guides/teachers/student-progress"] },
-          {
-            "group": "Settings",
-            "expanded": true,
-            "pages": [
-              "guides/teachers/settings",
-              "guides/teachers/settings/submit-problem",
-              "guides/teachers/settings/accessibility-settings"
-            ]
-          }
-        ]
-      },
-      {
-        "group": "Parents",
+        "group": "Guides",
         "icon": "users",
         "pages": [
-          "guides/parents",
-          { "group": "Account Creation", "expanded": true, "pages": ["guides/parent-onboarding"] },
-          { "group": "Homepage", "expanded": true, "pages": ["guides/parents/homepage"] },
           {
-            "group": "Your Child",
-            "expanded": true,
-            "pages": ["guides/parents/student-progress", "guides/parents/view-child-portfolio"]
-          },
-          {
-            "group": "Courses",
-            "expanded": true,
-            "pages": ["guides/parents/browse-courses", "guides/parents/assign-course"]
-          },
-          { "group": "Resources", "expanded": true, "pages": ["guides/parents/school-resources"] },
-          {
-            "group": "Settings",
-            "expanded": true,
+            "group": "Students",
+            "expanded": false,
             "pages": [
-              "guides/parents/settings",
-              "guides/parents/settings/submit-problem",
-              "guides/parents/settings/accessibility-settings"
+              "guides/students",
+              {
+                "group": "Account Creation",
+                "expanded": true,
+                "pages": [
+                  "guides/student-onboarding",
+                  "guides/students/account-creation/classroom-code"
+                ]
+              },
+              {
+                "group": "Homepage",
+                "expanded": true,
+                "pages": [
+                  "guides/students/homepage/explore-dashboard",
+                  "guides/students/homepage/daily-quests"
+                ]
+              },
+              {
+                "group": "Courses",
+                "expanded": true,
+                "pages": [
+                  "guides/students/courses/start-first-course",
+                  "guides/students/courses/complete-video",
+                  "guides/students/courses/rate-activity",
+                  "guides/students/courses/explore-courses"
+                ]
+              },
+              {
+                "group": "Classrooms",
+                "expanded": true,
+                "pages": [
+                  "guides/tutorials/joining-a-classroom",
+                  "guides/students/classrooms/start-classroom-course"
+                ]
+              },
+              {
+                "group": "Games",
+                "expanded": true,
+                "pages": [
+                  "guides/students/games/play-games",
+                  "guides/students/games/join-leaderboards",
+                  "guides/tutorials/how-xp-works"
+                ]
+              },
+              {
+                "group": "Profile",
+                "expanded": true,
+                "pages": [
+                  "guides/students/profile/select-avatar",
+                  "guides/students/profile/showcase-work"
+                ]
+              },
+              {
+                "group": "Settings",
+                "expanded": true,
+                "pages": [
+                  "guides/students/settings/user-preferences",
+                  "guides/students/settings/submit-problem",
+                  "guides/students/settings/accessibility-settings"
+                ]
+              }
             ]
-          }
-        ]
-      },
-      {
-        "group": "Admins",
-        "icon": "shield",
-        "pages": [
-          "guides/admins",
-          { "group": "Account Creation", "expanded": true, "pages": ["guides/admins/account-creation"] },
-          { "group": "Homepage", "expanded": true, "pages": ["guides/admins/homepage"] },
-          { "group": "User Management", "expanded": true, "pages": ["guides/admins/invite-teachers", "guides/admins/find-school-users"] },
-          { "group": "Resources", "expanded": true, "pages": ["guides/admins/school-resources", "guides/admins/upload-resources"] },
+          },
           {
-            "group": "Settings",
-            "expanded": true,
+            "group": "Teachers",
+            "expanded": false,
             "pages": [
-              "guides/admins/settings",
-              "guides/admins/settings/submit-problem",
-              "guides/admins/settings/accessibility-settings"
+              "guides/educators",
+              { "group": "Account Creation", "expanded": true, "pages": ["guides/teacher-onboarding"] },
+              { "group": "Homepage", "expanded": true, "pages": ["guides/teachers/homepage"] },
+              {
+                "group": "Courses",
+                "expanded": true,
+                "pages": [
+                  "guides/tutorials/create-a-course",
+                  "guides/teachers/edit-course",
+                  "guides/teachers/delete-course",
+                  "guides/teachers/course-components",
+                  "guides/teachers/assign-courses"
+                ]
+              },
+              { "group": "Classrooms", "expanded": true, "pages": ["guides/teachers/classrooms", "guides/teachers/add-students"] },
+              { "group": "Analytics", "expanded": true, "pages": ["guides/teachers/student-progress"] },
+              {
+                "group": "Settings",
+                "expanded": true,
+                "pages": [
+                  "guides/teachers/settings",
+                  "guides/teachers/settings/submit-problem",
+                  "guides/teachers/settings/accessibility-settings"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Parents",
+            "expanded": false,
+            "pages": [
+              "guides/parents",
+              { "group": "Account Creation", "expanded": true, "pages": ["guides/parent-onboarding"] },
+              { "group": "Homepage", "expanded": true, "pages": ["guides/parents/homepage"] },
+              {
+                "group": "Your Child",
+                "expanded": true,
+                "pages": ["guides/parents/student-progress", "guides/parents/view-child-portfolio"]
+              },
+              {
+                "group": "Courses",
+                "expanded": true,
+                "pages": ["guides/parents/browse-courses", "guides/parents/assign-course"]
+              },
+              { "group": "Resources", "expanded": true, "pages": ["guides/parents/school-resources"] },
+              {
+                "group": "Settings",
+                "expanded": true,
+                "pages": [
+                  "guides/parents/settings",
+                  "guides/parents/settings/submit-problem",
+                  "guides/parents/settings/accessibility-settings"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Admins",
+            "expanded": false,
+            "pages": [
+              "guides/admins",
+              { "group": "Account Creation", "expanded": true, "pages": ["guides/admins/account-creation"] },
+              { "group": "Homepage", "expanded": true, "pages": ["guides/admins/homepage"] },
+              { "group": "User Management", "expanded": true, "pages": ["guides/admins/invite-teachers", "guides/admins/find-school-users"] },
+              { "group": "Resources", "expanded": true, "pages": ["guides/admins/school-resources", "guides/admins/upload-resources"] },
+              {
+                "group": "Settings",
+                "expanded": true,
+                "pages": [
+                  "guides/admins/settings",
+                  "guides/admins/settings/submit-problem",
+                  "guides/admins/settings/accessibility-settings"
+                ]
+              }
             ]
           }
         ]
@@ -179,7 +188,7 @@
       {
         "group": "Support",
         "icon": "life-buoy",
-        "pages": ["index", "support/contact", "support/report-problem"]
+        "pages": ["index", "support/contact"]
       }
     ]
   },
