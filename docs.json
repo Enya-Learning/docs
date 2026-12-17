@@ -52,7 +52,10 @@
               {
                 "group": "Homepage",
                 "expanded": true,
-                "pages": ["guides/students/homepage/explore-dashboard"]
+                "pages": [
+                  "guides/students/homepage/explore-dashboard",
+                  "guides/students/homepage/daily-quests"
+                ]
               },
               {
                 "group": "Courses",
